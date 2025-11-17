@@ -150,23 +150,6 @@ with st.sidebar:
 
     st.divider()
 
-    # 🩺 Sugerencias de temas
-    st.markdown("### 💡 Preguntas rápidas")
-    sugerencias = [
-        "¿Qué es la hipertensión?",
-        "¿Cómo prevenir la diabetes?",
-        "Tengo dolor de cabeza, ¿qué puede ser?",
-        "¿Qué hacer si tengo fiebre alta?"
-    ]
-    for s in sugerencias:
-        if st.button(s):
-            pregunta = s
-            contexto = recuperar_chunks(pregunta, chunks, index, modelo_vectores)
-            respuesta = responder_con_historial(pregunta, contexto, st.session_state.historial)
-            st.session_state.historial.append((pregunta, respuesta))
-            st.rerun()
-
-
 # Obtener datos del paciente del estado (simulado)
 nombre = st.session_state.get("nombre_paciente", "Paciente")
 edad = st.session_state.get("edad_paciente", "no especificada")
